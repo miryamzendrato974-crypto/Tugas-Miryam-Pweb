@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Login Register</title>
+
+<style>
+
+    body{
+        margin: 0;
+        padding: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        background: #f2f2f2;
+    }
+
+    .container{
+        width: 320px;
+        margin: 60px auto;
+        background: #7da0d6;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0,0,0,0.3);
+        color: white;
+    }
+
+    h2{
+        text-align: center;
+        margin-bottom: 30px;
+    }
+
+    label{
+        font-size: 14px;
+    }
+
+    input{
+        width: 100%;
+        padding: 10px 0;
+        margin-bottom: 20px;
+        border: none;
+        border-bottom: 2px solid white;
+        background: transparent;
+        color: white;
+        outline: none;
+    }
+
+    input::placeholder{
+        color: #e6e6e6;
+    }
+
+    /* tombol login seperti gambar */
+    .btn-login{
+        background: rgba(255,255,255,0.2);
+        border: none;
+        padding: 10px 30px;
+        color: white;
+        letter-spacing: 4px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-login:hover{
+        background: rgba(255,255,255,0.4);
+    }
+
+    .center{
+        text-align: left;
+        margin-top: 10px;
+    }
+
+    .link{
+        text-align: center;
+        margin-top: 20px;
+        font-size: 14px;
+    }
+
+    .link a{
+        color: blue;
+        cursor: pointer;
+        text-decoration: underline;
+    }
+
+    #pesan{
+        text-align: center;
+        margin-top: 20px;
+        font-weight: bold;
+        font-size: 18px;
+    }
+
+    #registerForm{
+        display: none;
+    }
+
+</style>
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOGIN -->
+    <div id="loginForm">
+
+        <h2>LOGIN</h2>
+
+        <label>Username</label>
+        <input type="text" id="loginUsername" placeholder="Masukkan Username">
+
+        <label>Password</label>
+        <input type="password" id="loginPassword" placeholder="Masukkan Password">
+
+        <div class="center">
+            <button class="btn-login" onclick="login()">LOGIN</button>
+        </div>
+
+        <div id="pesan"></div>
+
+        <div class="link">
+            Belum punya akun ?
+            <a onclick="showRegister()">Register</a>
+            <br>
+            Kembali
+            <a href="index.html">Back</a>
+        </div>
+
+    </div>
+
+    <!-- REGISTER -->
+    <div id="registerForm">
+
+        <h2>REGISTER</h2>
+
+        <label>Username</label>
+        <input type="text" id="registerUsername" placeholder="Buat Username">
+
+        <label>Password</label>
+        <input type="password" id="registerPassword" placeholder="Buat Password">
+
+        <div class="center">
+            <button class="btn-login" onclick="register()">REGISTER</button>
+        </div>
+
+        <div class="link">
+            Sudah punya akun ?
+            <a onclick="showLogin()">Login</a>
+            <br>
+            Kembali
+            <a href="index.html">Back</a>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+    // akun default
+    let username = "andre";
+    let password = "12345";
+
+    // fungsi login
+    function login(){
+
+        let userInput = document.getElementById("loginUsername").value;
+        let passInput = document.getElementById("loginPassword").value;
+
+        let pesan = document.getElementById("pesan");
+
+        if(userInput == username && passInput == password){
+
+            pesan.innerHTML = "Login Sukses";
+            pesan.style.color = "lightgreen";
+
+        }else{
+
+            pesan.innerHTML = "Username atau Password Salah";
+            pesan.style.color = "yellow";
+
+        }
+
+    }
+
+    // fungsi register
+    function register(){
+
+        let userBaru = document.getElementById("registerUsername").value;
+        let passBaru = document.getElementById("registerPassword").value;
+
+        if(userBaru == "" || passBaru == ""){
+
+            alert("Username dan Password tidak boleh kosong!");
+
+        }else{
+
+            username = userBaru;
+            password = passBaru;
+
+            alert("Register Berhasil!");
+
+            showLogin();
+        }
+
+    }
+
+    // tampil register
+    function showRegister(){
+
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+
+    }
+
+    // tampil login
+    function showLogin(){
+
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("registerForm").style.display = "none";
+
+    }
+
+</script>
+
+</body>
+</html>

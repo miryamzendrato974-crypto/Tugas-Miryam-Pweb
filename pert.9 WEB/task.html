@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Konversi Bilangan</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      margin-top: 50px;
+    }
+    input, button {
+      padding: 8px 12px;
+      margin: 5px;
+      font-size: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <h2>Konversi Bilangan</h2>
+  
+  <input type="number" id="desimal" placeholder="Masukkan Bilangan Desimal">
+  <button onclick="konversi()">Konversi</button>
+
+  <script>
+    // Function untuk konversi ke biner
+    function keBiner(n) {
+      return n.toString(2);
+    }
+
+    // Function untuk konversi ke oktal
+    function keOktal(n) {
+      return n.toString(8);
+    }
+
+    // Function untuk konversi ke heksadesimal
+    function keHeksadesimal(n) {
+      return n.toString(16).toUpperCase();
+    }
+
+    // Function utama yang dipanggil saat tombol diklik
+    function konversi() {
+      let input = document.getElementById("desimal").value;
+      let angka = parseInt(input);
+
+      // Cek input valid atau tidak
+      if (isNaN(angka) || angka < 0) {
+        alert("Masukkan Angka yang benar!");
+        return;
+      }
+
+      // Panggil function dan tampilkan hasil
+      let hasil = "Biner : " + keBiner(angka) + "\n" +
+                  "Oktal : " + keOktal(angka) + "\n" +
+                  "Heksadesimal: " + keHeksadesimal(angka);
+
+      alert(hasil);
+    }
+  </script>
+
+</body>
+</html>
